@@ -1,0 +1,6 @@
+{
+  "name": "Telegram Link Builder",
+  "description": "A web application to generate Telegram invite links and schedule posts automatically using MTProto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
