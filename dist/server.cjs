@@ -79,7 +79,8 @@ function normName(text) {
 }
 async function startServer() {
   const app = (0, import_express.default)();
-  const PORT = 3e3;
+  const PORT = process.env.PORT || 3e3;
+  const HOST = process.env.HOST || process.env.IP || "0.0.0.0";
   app.use((0, import_cors.default)());
   app.use(import_body_parser.default.json());
   app.get("/api/aliases", async (req, res) => {
@@ -275,7 +276,7 @@ async function startServer() {
       res.sendFile(import_path.default.join(distPath, "index.html"));
     });
   }
-  app.listen(PORT, "0.0.0.0", () => {
+  app.listen(Number(PORT), HOST, () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }

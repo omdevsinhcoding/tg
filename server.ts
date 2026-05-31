@@ -78,7 +78,8 @@ function normName(text: string) {
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = process.env.PORT || 3000;
+  const HOST = process.env.HOST || process.env.IP || "0.0.0.0";
 
   app.use(cors());
   app.use(bodyParser.json());
@@ -306,7 +307,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  app.listen(Number(PORT), HOST, () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }
@@ -478,3 +479,5 @@ async function runTelegramJob(sessionString: string, apiId: number, apiHash: str
 }
 
 startServer();
+
+
